@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>&AElig;THER Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="topnav">
+  <div class="logo">&AElig;<span>THER</span><small>Admin</small></div>
+  <div class="nav-btns">
+    <button class="nb on"  onclick="nav('dashboard',this)">Dashboard</button>
+    <button class="nb"     onclick="nav('products',this)">Products</button>
+    <button class="nb"     onclick="nav('categories',this)">Categories</button>
+    <button class="nb"     onclick="nav('orders',this)">Orders</button>
+    <button class="nb"     onclick="nav('inventory',this)">Inventory</button>
+    <button class="nb"     onclick="nav('settings',this)">Settings</button>
+  </div>
+  <button class="session-btn" id="admin-session-label" type="button">Owner required</button>
+  <button class="back-btn" onclick="window.open('store.html','_blank')">&larr; View Store</button>
+  <button class="session-btn" id="admin-signout-btn" type="button">Sign Out</button>
+  <button class="back-btn" style="color:var(--red);border-color:rgba(224,82,82,.4)" onclick="resetToDefaults()">&#8635; Reset Data</button>
+</div>
+
+<div class="admin-auth-gate" id="admin-auth-gate">
+  <div class="admin-auth-card">
+    <div class="admin-auth-kicker">Restricted Access</div>
+    <div class="admin-auth-title">Owner sign in</div>
+    <p class="admin-auth-copy">This workspace is available only to the store owner account. Sign in with the configured owner email and password to continue.</p>
+    <div class="admin-auth-error" id="admin-auth-error"></div>
+    <div class="admin-auth-form">
+      <div class="f"><label class="fl" for="admin-auth-email">Email</label><input class="fi" id="admin-auth-email" type="email" autocomplete="email" placeholder="owner@example.com"></div>
+      <div class="f"><label class="fl" for="admin-auth-password">Password</label><div class="password-preview-row"><input class="fi" id="admin-auth-password" type="password" autocomplete="current-password" placeholder="Password"><button class="password-preview-toggle" id="admin-auth-password-toggle" data-password-toggle data-password-target="admin-auth-password" type="button" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+    </div>
+    <label class="admin-auth-remember" for="admin-auth-remember">
+      <input id="admin-auth-remember" type="checkbox">
+      <span>Keep me signed in on this device</span>
+    </label>
+    <div class="admin-auth-actions">
+      <button class="sbtn" type="button" onclick="window.open('store.html','_blank')">Back to Store</button>
+      <button class="gbtn" id="admin-auth-submit" type="button" style="width:auto;padding:10px 18px">Sign In</button>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- DASHBOARD -->
+  <div class="view on" id="v-dashboard">
+    <div class="srow">
+      <div class="sc"><div class="sl">Revenue</div><div class="sv">$24,810</div><div class="sd">+18% this month</div></div>
+      <div class="sc"><div class="sl">Orders</div><div class="sv">142</div><div class="sd">+12% this month</div></div>
+      <div class="sc"><div class="sl">Products</div><div class="sv" id="d-prods">&mdash;</div><div class="sd">in store</div></div>
+      <div class="sc"><div class="sl">Categories</div><div class="sv" id="d-cats">&mdash;</div><div class="sd">active</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card">
+        <div class="ch"><span class="ct">Top products</span></div>
+        <table><thead><tr><th>Product</th><th>Category</th><th>Variants</th><th>Price</th></tr></thead><tbody id="d-ptbl"></tbody></table>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Recent orders</span></div>
+        <table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="d-otbl"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="view" id="v-products">
+    <div style="display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start">
+      <div class="card" style="position:sticky;top:0;max-height:calc(100vh - 100px);overflow-y:auto">
+        <div class="ch gold"><span class="ct gold">+ Add new product</span></div>
+        <div class="fb">
+          <div class="f"><label class="fl">Name <span class="req">*</span></label><input class="fi" id="np-n" placeholder="e.g. Marble Tray"><div class="ferr" id="np-nerr">Name required</div></div>
+          <div class="f"><label class="fl">Category</label><select class="fsel" id="np-c"></select></div>
+          <div class="half">
+            <div class="f"><label class="fl">Price ($) <span class="req">*</span></label><input class="fi" id="np-p" type="number" placeholder="0"><div class="ferr" id="np-perr">Required</div></div>
+            <div class="f"><label class="fl">Compare-at Price ($)</label><input class="fi" id="np-sp" type="number" placeholder="Optional"><div class="ferr" id="np-sperr">Compare-at price must be higher than the main price</div></div>
+          </div>
+          <div class="f"><label class="fl">Badge</label>
+            <select class="fsel" id="np-b"><option value="">None</option><option value="new">New</option><option value="sale">Sale</option></select>
+          </div>
+          <div class="f"><label class="fl">Description</label><textarea class="fta" id="np-d" rows="2" placeholder="Short description..."></textarea></div>
+          <div class="f">
+            <label class="fl">Features <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--mut)">(bullet points shown in modal)</span></label>
+            <div class="features-editor">
+              <div class="features-editor-head">Product highlights <button class="add-feat-btn" onclick="addFeatureRow('np-features')" style="width:auto;padding:3px 10px;margin:0;border:1px solid var(--bdr);border-radius:var(--r)">+ Add</button></div>
+              <div class="feature-rows" id="np-features"></div>
+            </div>
+          </div>
+          <div class="f"><label class="fl">Materials / Dimensions</label><textarea class="fta" id="np-specs" rows="2" placeholder="e.g. Solid oak, H52cm x W45cm x D45cm"></textarea></div>
+          <div class="f"><label class="fl">Care Instructions</label><input class="fi" id="np-care" placeholder="e.g. Wipe with dry cloth, avoid direct sunlight"></div>
+
+          <!-- VARIANTS -->
+          <div class="f">
+            <label class="fl">Variants <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--mut)">(colors + photos)</span></label>
+            <div class="variants-section">
+              <div class="variants-header">
+                <span class="variants-title">Color variants</span>
+                <button class="add-variant-btn" onclick="addVariantRow('np-variants')">+ Add variant</button>
+              </div>
+              <div class="variant-list" id="np-variants"></div>
+            </div>
+            <div class="media-readiness" id="np-media-readiness">
+              <div class="media-readiness-title">Storefront readiness</div>
+              <div class="media-readiness-list" id="np-media-readiness-list">Add variants to preview storefront media warnings.</div>
+            </div>
+            <div class="ferr" id="np-verr">Add at least one variant.</div>
+          </div>
+
+          <div class="form-errors" id="np-form-errors"></div>
+          <button class="gbtn" onclick="addProd()">&#10003; Add product to store</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch">
+          <span class="ct">All products <span id="pcnt" style="font-weight:400;color:var(--mut)"></span></span>
+          <input class="si" placeholder="Search..." oninput="filterProds(this.value)" style="width:150px">
+        </div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th>Cat</th><th>Price</th><th>Variants</th><th>Badge</th><th>Actions</th></tr></thead><tbody id="ptbl"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="view" id="v-categories">
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start">
+      <div class="card" style="position:sticky;top:0">
+        <div class="ch gold"><span class="ct gold">+ Add category</span></div>
+        <div class="fb">
+          <div class="f"><label class="fl">Name <span class="req">*</span></label><input class="fi" id="nc-n" placeholder="e.g. Ceramics"><div class="ferr" id="nc-nerr">Name required</div></div>
+          <div class="f"><label class="fl">Slug / ID</label><input class="fi" id="nc-id" placeholder="auto-generated"></div>
+          <button class="gbtn" onclick="addCat()">&#10003; Add category</button>
+        </div>
+      </div>
+      <div>
+        <div class="cat-grid" id="cat-grid"></div>
+        <div class="card">
+          <div class="ch"><span class="ct">All categories</span></div>
+          <table><thead><tr><th>Name</th><th>Slug</th><th>Products</th><th>Actions</th></tr></thead><tbody id="cat-tbl"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERS -->
+  <div class="view" id="v-orders">
+    <div class="card">
+      <div class="ch"><span class="ct">All orders</span>
+        <select class="si" onchange="filterOrders(this.value)">
+          <option value="all">All status</option><option value="pending">Pending</option>
+          <option value="processing">Processing</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="otbl"></tbody></table>
+    </div>
+  </div>
+
+  <!-- INVENTORY -->
+  <div class="view" id="v-inventory">
+    <div class="card">
+      <div class="ch"><span class="ct">Stock levels</span></div>
+      <table><thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="itbl"></tbody></table>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="view" id="v-settings">
+    <div class="sg">
+      <div class="card"><div class="ch"><span class="ct">Store</span></div>
+        <div class="srow"><div><div class="sn">Maintenance mode</div><div class="sd">Take store offline</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">Free shipping banner</div><div class="sd">Show topbar promo</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">Reviews visible</div><div class="sd">Show testimonials</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">Auto "new" badge</div><div class="sd">Tag items added under 7 days</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">Payments</span></div>
+        <div class="srow"><div><div class="sn">Apple Pay</div><div class="sd">Express checkout</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">PayPal</div><div class="sd">Accept PayPal</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">Free shipping over $150</div><div class="sd">Threshold active</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">Tax calculation</div><div class="sd">Auto regional rates</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">Store info</span></div>
+        <div class="fb">
+          <div class="f"><label class="fl">Store name</label><input class="fi" value="&AElig;THER Curated Objects"></div>
+          <div class="f"><label class="fl">Email</label><input class="fi" value="hello@aether.store"></div>
+          <div class="f"><label class="fl">Currency</label><select class="fsel"><option>USD &mdash; US Dollar</option><option>EUR &mdash; Euro</option><option>GBP &mdash; British Pound</option></select></div>
+          <button class="gbtn" onclick="toast('Settings saved')">Save changes</button>
+        </div>
+      </div>
+      <div class="card"><div class="ch"><span class="ct">Notifications</span></div>
+        <div class="srow"><div><div class="sn">New order alerts</div><div class="sd">Email on every order</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">Low stock alerts</div><div class="sd">Alert below 5 units</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="srow"><div><div class="sn">Weekly digest</div><div class="sd">Subscriber summary</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="msk" id="msk-del" style="display:none">
+  <div class="cbox">
+    <div class="ctit">Delete?</div>
+    <div class="cdesc" id="del-desc"></div>
+    <div class="cbtns"><button class="ckbtn" onclick="hide('msk-del')">Cancel</button><button class="cdbtn" onclick="doDelete()">Delete</button></div>
+  </div>
+</div>
+
+<!-- EDIT PRODUCT MODAL -->
+<div class="msk" id="msk-edit" style="display:none">
+  <div class="mbox">
+    <div class="mhd"><span class="mt">Edit product</span><button class="xbtn" onclick="hide('msk-edit')">&#10005;</button></div>
+    <div class="fb">
+      <div class="f"><label class="fl">Name <span class="req">*</span></label><input class="fi" id="ep-n"><div class="ferr" id="ep-nerr">Name required</div></div>
+      <div class="f"><label class="fl">Category</label><select class="fsel" id="ep-c"></select></div>
+      <div class="half">
+        <div class="f"><label class="fl">Price ($) <span class="req">*</span></label><input class="fi" id="ep-p" type="number"><div class="ferr" id="ep-perr">Required</div></div>
+        <div class="f"><label class="fl">Compare-at Price ($)</label><input class="fi" id="ep-sp" type="number"><div class="ferr" id="ep-sperr">Compare-at price must be higher than the main price</div></div>
+      </div>
+      <div class="f"><label class="fl">Badge</label>
+        <select class="fsel" id="ep-b"><option value="">None</option><option value="new">New</option><option value="sale">Sale</option></select>
+      </div>
+      <div class="f"><label class="fl">Description</label><textarea class="fta" id="ep-d" rows="2"></textarea></div>
+      <div class="f">
+        <label class="fl">Features <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--mut)">(bullet points)</span></label>
+        <div class="features-editor">
+          <div class="features-editor-head">Product highlights <button class="add-feat-btn" onclick="addFeatureRow('ep-features')" style="width:auto;padding:3px 10px;margin:0;border:1px solid var(--bdr);border-radius:var(--r)">+ Add</button></div>
+          <div class="feature-rows" id="ep-features"></div>
+        </div>
+      </div>
+      <div class="f"><label class="fl">Materials / Dimensions</label><textarea class="fta" id="ep-specs" rows="2"></textarea></div>
+      <div class="f"><label class="fl">Care Instructions</label><input class="fi" id="ep-care"></div>
+      <div class="f">
+        <label class="fl">Variants <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--mut)">(colors + photos)</span></label>
+        <div class="variants-section">
+          <div class="variants-header">
+            <span class="variants-title">Color variants</span>
+            <button class="add-variant-btn" onclick="addVariantRow('ep-variants')">+ Add variant</button>
+          </div>
+          <div class="variant-list" id="ep-variants"></div>
+        </div>
+        <div class="media-readiness" id="ep-media-readiness">
+          <div class="media-readiness-title">Storefront readiness</div>
+          <div class="media-readiness-list" id="ep-media-readiness-list">Add variants to preview storefront media warnings.</div>
+        </div>
+        <div class="ferr" id="ep-verr">Add at least one variant.</div>
+      </div>
+    </div>
+    <div class="form-errors" id="ep-form-errors"></div>
+    <div class="mft"><button class="gbtn" onclick="saveEdit()">Save changes</button></div>
+  </div>
+</div>
+
+<!-- EDIT CATEGORY MODAL -->
+<div class="msk" id="msk-edit-cat" style="display:none">
+  <div class="mbox" style="width:min(340px,95vw)">
+    <div class="mhd"><span class="mt">Edit category</span><button class="xbtn" onclick="hide('msk-edit-cat')">&#10005;</button></div>
+    <div class="fb">
+      <div class="f"><label class="fl">Name <span class="req">*</span></label><input class="fi" id="ec-n" placeholder="e.g. Ceramics"></div>
+      <div class="f" style="background:rgba(201,169,110,.06);border:1px solid rgba(201,169,110,.2);border-radius:var(--r);padding:10px">
+        <div style="font-size:11px;color:var(--mut);margin-bottom:6px">Changing the ID migrates all products in this category.</div>
+        <label class="fl">Slug / ID</label>
+        <input class="fi" id="ec-id">
+      </div>
+    </div>
+    <div class="mft"><button class="gbtn" onclick="saveEditCat()">Save changes</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="shared/default-catalog.js"></script>
+<script src="shared/catalog-api.js"></script>
+<script src="shared/admin-api.js"></script>
+<script src="auth.js"></script>
+<script src="admin/core.js"></script>
+<script src="admin/variants.js"></script>
+<script src="admin/views.js"></script>
+<script src="admin/init.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio case study for the AETHER commerce app, including architecture, module map, shared catalog design, QA coverage, and technical specifications.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>AETHER App Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<div class="portfolio-shell">
+  <header class="portfolio-nav">
+    <a class="portfolio-brand" href="portfolio.html">
+      <span class="portfolio-brand-mark">A</span>
+      <span class="portfolio-brand-copy">
+        <strong>AETHER Commerce</strong>
+        <small>Portfolio Case Study</small>
+      </span>
+    </a>
+    <nav class="portfolio-links">
+      <a href="#showcase">Showcase</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#specifications">Specs</a>
+      <a href="#quality">QA</a>
+    </nav>
+    <div class="portfolio-actions">
+      <a class="nav-button nav-button-ghost" href="store.html?v=portfolio-store" target="_blank" rel="noreferrer">Storefront</a>
+      <a class="nav-button nav-button-solid" href="admin.html?v=portfolio-admin" target="_blank" rel="noreferrer">Admin</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="overview">
+      <div class="hero-copy" data-reveal>
+        <div class="eyebrow">Full-Stack Portfolio Build</div>
+        <h1 class="hero-title">A modular commerce prototype with a shared SQLite catalog, owner-gated admin tools, and browser-tested storefront flows.</h1>
+        <p class="hero-body">
+          This portfolio page documents the AETHER application as a working product system: customer storefront, owner admin workspace,
+          shared catalog API, browser session layer, modular JavaScript architecture, and end-to-end regression coverage.
+        </p>
+        <div class="hero-tags">
+          <span>Vanilla JavaScript</span>
+          <span>Node.js HTTP Server</span>
+          <span>SQLite Catalog</span>
+          <span>Owner Admin Gate</span>
+          <span>Playwright QA</span>
+        </div>
+        <div class="hero-cta-row">
+          <a class="hero-button hero-button-solid" href="store.html?v=portfolio-store" target="_blank" rel="noreferrer">Launch Live Storefront</a>
+          <a class="hero-button hero-button-ghost" href="#specifications">Read Tech Specifications</a>
+          <button class="hero-button hero-button-ghost" id="download-specs" type="button">Download Spec JSON</button>
+        </div>
+      </div>
+
+      <div class="hero-stage" data-reveal>
+        <article class="surface-window storefront-window">
+          <div class="surface-bar">
+            <span></span>
+            <span></span>
+            <span></span>
+            <strong>Storefront Surface</strong>
+          </div>
+          <div class="surface-store">
+            <div class="mock-nav">
+              <div class="mock-brand">&AElig;THER</div>
+              <div class="mock-links">
+                <span>HOME</span>
+                <span>SHOP</span>
+                <span>LIGHTING</span>
+                <span>TEXTILES</span>
+              </div>
+            </div>
+            <div class="mock-hero-card">
+              <div class="mock-hero-copy">
+                <div class="mock-kicker">New Collection</div>
+                <h2>Curated objects for deliberate interiors.</h2>
+                <div class="mock-button-row">
+                  <span class="mock-button mock-button-solid">Shop Collection</span>
+                  <span class="mock-button">New Arrivals</span>
+                </div>
+              </div>
+              <div class="mock-hero-art"></div>
+            </div>
+            <div class="mock-search-row">
+              <span class="mock-search-pill">Live search suggestions</span>
+              <span class="mock-search-pill">Modal media gallery</span>
+              <span class="mock-search-pill">Wishlist + orders</span>
+            </div>
+            <div class="mock-product-grid">
+              <div class="mock-product-card">
+                <div class="mock-product-media brass"></div>
+                <div class="mock-product-copy">
+                  <strong>Arc Brass Pendant</strong>
+                  <span>Lighting</span>
+                  <small>$348</small>
+                </div>
+              </div>
+              <div class="mock-product-card">
+                <div class="mock-product-media rust"></div>
+                <div class="mock-product-copy">
+                  <strong>Oxide Table Lamp</strong>
+                  <span>Sale</span>
+                  <small>$215</small>
+                </div>
+              </div>
+              <div class="mock-product-card">
+                <div class="mock-product-media textile"></div>
+                <div class="mock-product-copy">
+                  <strong>Linen Cushion</strong>
+                  <span>Textiles</span>
+                  <small>$89</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-window admin-window">
+          <div class="surface-bar">
+            <span></span>
+            <span></span>
+            <span></span>
+            <strong>Owner Admin Workspace</strong>
+          </div>
+          <div class="surface-admin">
+            <aside class="admin-rail">
+              <span class="rail-pill active">Dashboard</span>
+              <span class="rail-pill">Products</span>
+              <span class="rail-pill">Categories</span>
+              <span class="rail-pill">Orders</span>
+              <span class="rail-pill">Inventory</span>
+            </aside>
+            <div class="admin-content">
+              <div class="admin-stat-row">
+                <div class="admin-stat">
+                  <label>Shared catalog</label>
+                  <strong>SQLite</strong>
+                </div>
+                <div class="admin-stat">
+                  <label>Validation</label>
+                  <strong>Variant + media</strong>
+                </div>
+                <div class="admin-stat">
+                  <label>Access</label>
+                  <strong>Owner only</strong>
+                </div>
+              </div>
+              <div class="admin-table">
+                <div class="admin-table-row">
+                  <span>Arc Brass Pendant</span>
+                  <small>lighting</small>
+                  <strong>$348</strong>
+                </div>
+                <div class="admin-table-row">
+                  <span>Studio Ceramic Vase</span>
+                  <small>objects</small>
+                  <strong>$128</strong>
+                </div>
+                <div class="admin-table-row">
+                  <span>Travertine Side Table</span>
+                  <small>furniture</small>
+                  <strong>$520</strong>
+                </div>
+              </div>
+              <div class="admin-note">
+                Shared catalog updates publish to the storefront through <code>/api/catalog</code>.
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats-strip" id="showcase">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">Live Product Snapshot</div>
+          <h2>Current build metrics</h2>
+        </div>
+        <p>The hero metrics below are populated from the running app and the current test/runtime architecture.</p>
+      </div>
+      <div class="stats-grid" id="hero-stats"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">Product Story</div>
+          <h2>What this app delivers</h2>
+        </div>
+        <p>AETHER is structured as a commerce case study, but every surface shown here maps to working code in the live app.</p>
+      </div>
+      <div class="card-grid" id="capability-grid"></div>
+    </section>
+
+    <section class="content-section" id="architecture">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">System Design</div>
+          <h2>Architecture and module map</h2>
+        </div>
+        <p>The application is split into storefront, admin, shared services, and persistence layers to keep responsibilities clear.</p>
+      </div>
+      <div class="architecture-grid">
+        <div class="architecture-stack" id="architecture-stack"></div>
+        <div class="module-atlas" id="module-atlas"></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="specifications">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">Technical Specifications</div>
+          <h2>Implementation detail, runtime choices, and data boundaries</h2>
+        </div>
+        <p>This matrix is intended for technical review, project pitches, and engineering handoff.</p>
+      </div>
+      <div class="spec-grid" id="spec-grid"></div>
+    </section>
+
+    <section class="content-section" id="quality">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="section-kicker">Quality Controls</div>
+          <h2>Regression coverage and operational notes</h2>
+        </div>
+        <p>The app includes browser-level tests for high-risk flows and documents the current prototype boundaries honestly.</p>
+      </div>
+      <div class="quality-grid">
+        <div class="quality-panel" id="qa-grid"></div>
+        <div class="quality-panel notes-panel" id="notes-grid"></div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="delivery-banner" data-reveal>
+        <div>
+          <div class="section-kicker">Launch Points</div>
+          <h2>Use the live build, admin workspace, or exported spec sheet</h2>
+          <p>
+            This portfolio sits alongside the real application, so reviewers can inspect the product story and then jump straight into the
+            running storefront or owner tools.
+          </p>
+        </div>
+        <div class="delivery-actions">
+          <a class="hero-button hero-button-solid" href="store.html?v=portfolio-store" target="_blank" rel="noreferrer">Open Storefront</a>
+          <a class="hero-button hero-button-ghost" href="admin.html?v=portfolio-admin" target="_blank" rel="noreferrer">Open Admin</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portfolio-footer">
+    <div>
+      <strong>AETHER Commerce Platform</strong>
+      <span>Portfolio documentation for the current local build.</span>
+    </div>
+    <div class="footer-meta">
+      <span id="portfolio-date"></span>
+      <a href="store.html?v=portfolio-store" target="_blank" rel="noreferrer">Storefront</a>
+      <a href="admin.html?v=portfolio-admin" target="_blank" rel="noreferrer">Admin</a>
+    </div>
+  </footer>
+</div>
+
+<script src="portfolio.js"></script>
+</body>
+</html>

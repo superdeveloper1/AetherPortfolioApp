@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>&AElig;THER &mdash; Curated Objects</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+
+</head>
+<body>
+
+<div class="topbar">Free worldwide shipping on orders over $150 &bull; Use code AETHER20 for 20% off</div>
+
+<nav>
+  <div class="nav-logo serif" id="logo-btn">&AElig;<span>THER</span></div>
+  <ul id="nav-links">
+    <li><a id="nav-home" class="active">Home</a></li>
+    <li><a id="nav-shop">Shop</a></li>
+    <!-- dynamic category links injected here by JS -->
+  </ul>
+  <div class="nav-right">
+    <div class="account-summary" id="account-summary" style="display:none">
+      <button class="account-summary-chip" id="account-summary-wishlist" type="button">
+        <span class="account-summary-label">Saved</span>
+        <span class="account-summary-value" id="account-summary-wishlist-count">0</span>
+      </button>
+      <button class="account-summary-chip" id="account-summary-orders" type="button">
+        <span class="account-summary-label">Orders</span>
+        <span class="account-summary-value" id="account-summary-order-count">0</span>
+      </button>
+    </div>
+    <button class="account-btn" id="account-btn">Sign In</button>
+    <button class="admin-btn" id="admin-btn">&#9881; Admin</button>
+    <button class="nav-btn" id="search-btn">&#128269;</button>
+    <button class="nav-btn" id="cart-btn">&#128722;<span class="cart-badge" id="cart-badge">0</span></button>
+  </div>
+</nav>
+
+<div class="search-bar" id="search-bar">
+  <div class="search-wrap">
+    <span class="search-icon">&#128269;</span>
+    <input type="text" class="search-input" id="search-input" placeholder="Search products...">
+    <div class="search-suggestions" id="search-suggestions" style="display:none"></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">New Collection &mdash; SS 2026</div>
+      <h1 class="hero-title">Objects of<br><em>Enduring</em><br>Beauty</h1>
+      <p class="hero-desc">Curated furniture, lighting, and decorative objects for spaces that refuse to settle for ordinary.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" id="hero-shop-btn">Shop Collection</button>
+        <button class="btn-ghost" id="hero-new-btn">New Arrivals</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-carousel" id="hero-carousel">
+        <!-- slides injected by JS -->
+        <div class="hero-dots" id="hero-dots"></div>
+        <button class="hero-arrow hero-arrow-prev" id="hero-prev">&#8249;</button>
+        <button class="hero-arrow hero-arrow-next" id="hero-next">&#8250;</button>
+        <div class="hero-badge" id="hero-badge" style="display:none">
+          <div class="hero-badge-cat" id="hero-badge-cat"></div>
+          <div class="hero-badge-name" id="hero-badge-name"></div>
+          <div class="hero-badge-price" id="hero-badge-price"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Free Shipping Over $150</span><span class="marquee-item">Artisan Crafted</span>
+      <span class="marquee-item">Sustainably Sourced</span><span class="marquee-item">30-Day Returns</span>
+      <span class="marquee-item">Expert Curation</span><span class="marquee-item">New Arrivals Weekly</span>
+      <span class="marquee-item">Free Shipping Over $150</span><span class="marquee-item">Artisan Crafted</span>
+      <span class="marquee-item">Sustainably Sourced</span><span class="marquee-item">30-Day Returns</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Shop by <em>Category</em></h2>
+      <a class="section-link" id="all-prods-link">All Products &rarr;</a>
+    </div>
+    <div class="cat-grid" id="home-cats"></div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <h2 class="section-title">Featured <em>Pieces</em></h2>
+      <a class="section-link" id="featured-all-link">View All &rarr;</a>
+    </div>
+    <div class="product-grid" id="featured-grid"></div>
+  </section>
+
+  <div class="banner">
+    <div>
+      <div class="banner-label">Limited Edition</div>
+      <div class="banner-title serif">The Solstice<br>Collection</div>
+      <p class="banner-desc">Hand-thrown ceramics and woven textiles inspired by light at its extremes. Only 40 pieces.</p>
+      <button class="btn-primary" id="banner-btn" style="margin-top:20px">Discover Now</button>
+    </div>
+    <div style="font-size:90px;opacity:.4">&#9672;</div>
+  </div>
+
+  <section class="section">
+    <div class="section-header"><h2 class="section-title">What Our <em>Clients</em> Say</h2></div>
+    <div class="test-grid">
+      <div class="test"><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="test-text">"The Arc Brass Pendant transformed our dining room completely."</p><div class="test-author"><div class="test-avatar">&#128105;</div><div><div class="test-name">Margot Vidal</div><div class="test-loc">Paris, France</div></div></div></div>
+      <div class="test"><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="test-text">"&AElig;THER's curation is simply unmatched. Every piece feels considered."</p><div class="test-author"><div class="test-avatar">&#128104;</div><div><div class="test-name">James Holloway</div><div class="test-loc">London, UK</div></div></div></div>
+      <div class="test"><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="test-text">"My space feels like a magazine feature now."</p><div class="test-author"><div class="test-avatar">&#128105;</div><div><div class="test-name">Ayasha Nkosi</div><div class="test-loc">Cape Town, SA</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="features-grid">
+      <div class="feature"><div class="feature-icon">&#128666;</div><div class="feature-title">Free Worldwide Shipping</div><div class="feature-desc">On all orders over $150.</div></div>
+      <div class="feature"><div class="feature-icon">&#128260;</div><div class="feature-title">30-Day Returns</div><div class="feature-desc">No-questions returns.</div></div>
+      <div class="feature"><div class="feature-icon">&#128737;</div><div class="feature-title">Lifetime Warranty</div><div class="feature-desc">We stand behind every object.</div></div>
+      <div class="feature"><div class="feature-icon">&#128172;</div><div class="feature-title">Expert Styling Advice</div><div class="feature-desc">Free 1-on-1 consultations.</div></div>
+    </div>
+  </section>
+
+  <div class="newsletter">
+    <h2 class="newsletter-title serif">Join the <em style="color:var(--acc)">Inner Circle</em></h2>
+    <p class="newsletter-desc">New arrivals, exclusive offers, and design stories.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" id="newsletter-email" placeholder="Your email address">
+      <button class="btn-primary" id="newsletter-btn">Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <section class="section">
+    <div class="section-header"><h2 class="section-title">The <em>Collection</em></h2></div>
+    <div class="filters" id="shop-filters"></div>
+    <div class="product-grid" id="shop-grid"></div>
+  </section>
+</div>
+
+<!-- ACCOUNT -->
+<div class="page" id="page-account">
+  <section class="section">
+    <div class="account-shell">
+      <div class="account-hero">
+        <div>
+          <div class="account-kicker">Member Account</div>
+          <div class="account-title serif" id="account-name">Your account</div>
+          <p class="account-sub" id="account-sub">Sign in to keep track of your wishlist and orders.</p>
+          <div class="account-meta">
+            <span class="account-chip" id="account-email-chip">Guest</span>
+            <span class="account-chip" id="account-role-chip">No session</span>
+          </div>
+        </div>
+        <div class="account-actions">
+          <button class="account-primary" id="account-admin-link" style="display:none">Open Admin</button>
+          <button class="account-ghost" id="account-signout-btn">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="account-grid">
+        <div class="account-panel" id="account-wishlist-panel">
+          <div class="account-panel-head">
+            <div class="account-panel-title">Saved Wishlist</div>
+            <div class="account-panel-note" id="account-wishlist-count">0 saved</div>
+          </div>
+          <div class="account-list">
+            <div class="account-wishlist-grid" id="account-wishlist-grid"></div>
+          </div>
+        </div>
+
+        <div class="account-panel" id="account-orders-panel">
+          <div class="account-panel-head">
+            <div class="account-panel-title">Order History</div>
+            <div class="account-panel-note" id="account-order-count">0 orders</div>
+          </div>
+          <div class="account-list">
+            <div class="account-order-list" id="account-order-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>
+    <div class="nav-logo serif" id="footer-logo" style="font-size:24px;display:block;margin-bottom:16px;cursor:pointer">&AElig;<span style="color:var(--acc)">THER</span></div>
+    <p class="footer-desc">Objects of enduring beauty, curated for spaces that refuse to settle for ordinary living.</p>
+  </div>
+  <div><div class="footer-col-title">Shop</div><ul class="footer-links" id="footer-cats"></ul></div>
+  <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a id="fl-about">About &AElig;THER</a></li><li><a id="fl-makers">Our Makers</a></li><li><a id="fl-sustain">Sustainability</a></li></ul></div>
+  <div><div class="footer-col-title">Help</div><ul class="footer-links"><li><a id="fl-shipping">Shipping &amp; Returns</a></li><li><a id="fl-faq">FAQ</a></li><li><a id="fl-contact">Contact Us</a></li></ul></div>
+</footer>
+<div class="footer-bottom"><span>&copy; 2026 &AElig;THER. All rights reserved.</span><div class="payment-icons"><span class="payment-icon">VISA</span><span class="payment-icon">MC</span><span class="payment-icon">AMEX</span><span class="payment-icon">PAYPAL</span></div></div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><div class="cart-title serif">Your Cart</div><button class="cart-close" id="cart-close">&#10005;</button></div>
+  <div class="cart-items" id="cart-items"><div class="cart-empty"><div class="cart-empty-icon">&#128722;</div><span>Your cart is empty</span></div></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+    <div class="cart-total-row"><span>Shipping</span><span id="cart-ship">Free</span></div>
+    <div class="cart-total-row grand"><span>Total</span><span id="cart-total">$0</span></div>
+    <button class="checkout-btn" id="checkout-btn">Checkout &rarr;</button>
+    <button class="continue-btn" id="continue-btn">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <div class="modal-gallery">
+      <div class="modal-main-img" id="modal-main-img"></div>
+      <div class="modal-thumbs" id="modal-thumbs" style="display:none"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modal-cat"></div>
+      <div class="modal-name serif" id="modal-name"></div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:16px">
+        <span class="modal-price" id="modal-price"></span>
+        <span class="modal-old-price" id="modal-old-price" style="display:none"></span>
+      </div>
+
+      <!-- Color variants -->
+      <div class="modal-variants" id="modal-variants" style="display:none">
+        <div class="modal-variants-label">Color: <span id="modal-color-name"></span></div>
+        <div class="modal-color-btns" id="modal-color-btns"></div>
+      </div>
+
+      <!-- Size selector (shoes only) -->
+      <div id="modal-size-wrap" style="display:none;margin-bottom:16px">
+        <div class="modal-section-label">Size</div>
+        <div class="size-btns" id="modal-size-btns"></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="modal-tabs" id="modal-tabs">
+        <button class="modal-tab active" data-tab="overview">Overview</button>
+        <button class="modal-tab" data-tab="features">Features</button>
+        <button class="modal-tab" data-tab="details">Details</button>
+        <button class="modal-tab" id="tab-size-btn" data-tab="size-chart" style="display:none">Size Guide</button>
+      </div>
+
+      <!-- Overview tab -->
+      <div class="modal-tab-panel active" id="tab-overview">
+        <div class="modal-desc" id="modal-desc"></div>
+        <button class="see-more-btn" id="see-more-btn"></button>
+      </div>
+
+      <!-- Features tab -->
+      <div class="modal-tab-panel" id="tab-features">
+        <ul class="modal-features" id="modal-features-list"></ul>
+      </div>
+
+      <!-- Details tab (specs + care) -->
+      <div class="modal-tab-panel" id="tab-details">
+        <div id="modal-specs-wrap" style="display:none;margin-bottom:16px">
+          <div class="modal-section-label">Materials &amp; Dimensions</div>
+          <div class="modal-specs" id="modal-specs"></div>
+        </div>
+        <div id="modal-care-wrap" style="display:none">
+          <div class="modal-section-label">Care</div>
+          <div class="modal-care" id="modal-care"></div>
+        </div>
+      </div>
+
+      <!-- Size chart tab (shoes) -->
+      <div class="modal-tab-panel" id="tab-size-chart">
+        <table class="size-chart" id="modal-size-chart-table"></table>
+        <p class="size-guide-note">Measurements in cm. If between sizes, we recommend sizing up. Width: standard (D).</p>
+      </div>
+
+      <!-- Qty + add to cart -->
+      <div class="modal-qty-row">
+        <span class="modal-qty-label">Qty</span>
+        <button class="qty-btn" id="qty-minus">&minus;</button>
+        <span class="qty-num" id="modal-qty">1</span>
+        <button class="qty-btn" id="qty-plus">+</button>
+      </div>
+      <div class="modal-action-row">
+        <button class="modal-add" id="modal-add-btn">Add to Cart</button>
+        <button class="modal-wishlist-btn" id="modal-wishlist-btn" type="button" aria-pressed="false">&#9825; Save to Wishlist</button>
+      </div>
+
+      <!-- Related items -->
+      <div class="modal-related" id="modal-related" style="display:none">
+        <div class="modal-related-label">You may also like</div>
+        <div class="modal-related-grid" id="modal-related-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-modal">
+    <button class="auth-close" id="auth-close" type="button">&#10005;</button>
+    <div class="auth-title serif" id="auth-title">Welcome back</div>
+    <p class="auth-sub" id="auth-sub">Sign in to manage your wishlist and order history.</p>
+    <div class="auth-error" id="auth-error"></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="auth-tab-signin" type="button">Sign In</button>
+      <button class="auth-tab" id="auth-tab-signup" type="button">Create Account</button>
+    </div>
+    <form class="auth-form active" id="auth-form-signin">
+      <div class="auth-field">
+        <label for="auth-signin-email">Email</label>
+        <input id="auth-signin-email" type="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="auth-field">
+        <label for="auth-signin-password">Password</label>
+        <div class="password-preview-row">
+          <input id="auth-signin-password" type="password" autocomplete="current-password" placeholder="Password">
+          <button class="password-preview-toggle" id="auth-signin-password-toggle" data-password-toggle data-password-target="auth-signin-password" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="auth-submit" id="auth-signin-submit" type="button">Sign In</button>
+    </form>
+    <form class="auth-form" id="auth-form-signup">
+      <div class="auth-field">
+        <label for="auth-signup-name">Full Name</label>
+        <input id="auth-signup-name" type="text" autocomplete="name" placeholder="Your name">
+      </div>
+      <div class="auth-field">
+        <label for="auth-signup-email">Email</label>
+        <input id="auth-signup-email" type="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="auth-field">
+        <label for="auth-signup-password">Password</label>
+        <div class="password-preview-row">
+          <input id="auth-signup-password" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+          <button class="password-preview-toggle" id="auth-signup-password-toggle" data-password-toggle data-password-target="auth-signup-password" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <button class="auth-submit" id="auth-signup-submit" type="button">Create Account</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- INFO MODAL -->
+<div class="info-overlay" id="info-overlay">
+  <div class="info-modal" id="info-modal">
+    <button class="info-modal-close" id="info-modal-close" type="button">&#x2715;</button>
+    <div id="info-modal-body"></div>
+  </div>
+</div>
+
+<script src="shared/default-catalog.js"></script>
+<script src="shared/catalog-api.js"></script>
+<script src="auth.js"></script>
+<script src="store/core.js"></script>
+<script src="store/catalog.js"></script>
+<script src="store/cart.js"></script>
+<script src="store/modal.js"></script>
+<script src="store/experience.js"></script>
+<script src="store/bindings.js"></script>
+<script src="store/bootstrap.js"></script>
+
+
+</body>
+</html>
+

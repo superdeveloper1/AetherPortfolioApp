@@ -1,0 +1,15 @@
+{
+  "name": "aether-browser-tests",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test:browser": "playwright test",
+    "test:browser:headed": "playwright test --headed"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.53.2"
+  }
+}

@@ -1,8 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
 const BASE_URL = 'http://127.0.0.1:4174';
-const STORE_URL = BASE_URL + '/';
-const ADMIN_URL = BASE_URL + '/admin.html';
+const STORE_URL = BASE_URL + '/store';
+const ADMIN_URL = BASE_URL + '/admin';
 
 async function waitForStoreReady(page) {
   await page.waitForFunction(() => window.aetherStoreReady === true);
@@ -320,7 +320,7 @@ test('search suggestions and empty states guide product discovery', async ({ pag
 });
 
 test('portfolio case-study page renders live metrics and spec sections', async ({ page }) => {
-  await page.goto(BASE_URL + '/portfolio.html', { waitUntil: 'load' });
+  await page.goto(BASE_URL + '/', { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelectorAll('#hero-stats .stat-card').length === 6);
   await expect(page.locator('h1')).toContainText('shared SQLite catalog');
   await expect(page.locator('#capability-grid .story-card')).toHaveCount(6);

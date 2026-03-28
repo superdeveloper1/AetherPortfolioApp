@@ -2,9 +2,10 @@
 
 AETHER is a portfolio storefront prototype with:
 
-- a public storefront at `/`
-- an owner-only admin workspace at `/admin.html`
-- a case-study portfolio page at `/portfolio.html`
+- a public portfolio page at `/`
+- a public storefront at `/store`
+- an owner-only admin workspace at `/admin`
+- the same case-study portfolio page is also available at `/portfolio`
 
 ## Stack
 
@@ -24,8 +25,9 @@ npm start
 Default local URL:
 
 - `http://127.0.0.1:4173/`
-- `http://127.0.0.1:4173/admin.html`
-- `http://127.0.0.1:4173/portfolio.html`
+- `http://127.0.0.1:4173/store`
+- `http://127.0.0.1:4173/admin`
+- `http://127.0.0.1:4173/portfolio`
 
 ## Tests
 
@@ -54,9 +56,9 @@ Required environment variables for admin access:
 
 Recommended public URLs after deploy:
 
-- portfolio: `https://<service-name>.onrender.com/portfolio.html`
-- storefront: `https://<service-name>.onrender.com/`
-- admin: `https://<service-name>.onrender.com/admin.html`
+- portfolio: `https://<service-name>.onrender.com/`
+- storefront: `https://<service-name>.onrender.com/store`
+- admin: `https://<service-name>.onrender.com/admin`
 
 More detail: see `DEPLOY_RENDER.md`.
 

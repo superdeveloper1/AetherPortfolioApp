@@ -21,7 +21,7 @@
     <button class="nb"     onclick="nav('settings',this)">Settings</button>
   </div>
   <button class="session-btn" id="admin-session-label" type="button">Owner required</button>
-  <button class="back-btn" onclick="window.open('store.html','_blank')">&larr; View Store</button>
+  <button class="back-btn" onclick="window.open('/store','_blank')">&larr; View Store</button>
   <button class="session-btn" id="admin-signout-btn" type="button">Sign Out</button>
   <button class="back-btn" style="color:var(--red);border-color:rgba(224,82,82,.4)" onclick="resetToDefaults()">&#8635; Reset Data</button>
 </div>
@@ -41,7 +41,7 @@
       <span>Keep me signed in on this device</span>
     </label>
     <div class="admin-auth-actions">
-      <button class="sbtn" type="button" onclick="window.open('store.html','_blank')">Back to Store</button>
+      <button class="sbtn" type="button" onclick="window.open('/store','_blank')">Back to Store</button>
       <button class="gbtn" id="admin-auth-submit" type="button" style="width:auto;padding:10px 18px">Sign In</button>
     </div>
   </div>

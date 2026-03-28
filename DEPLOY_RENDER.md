@@ -29,11 +29,11 @@ This repo is configured for a public Render deployment with a persistent SQLite 
 - Public app URL:
   - `https://<your-service-name>.onrender.com`
 - Public portfolio page:
-  - `https://<your-service-name>.onrender.com/portfolio.html`
-- Public storefront:
   - `https://<your-service-name>.onrender.com/`
+- Public storefront:
+  - `https://<your-service-name>.onrender.com/store`
 - Admin:
-  - `https://<your-service-name>.onrender.com/admin.html`
+  - `https://<your-service-name>.onrender.com/admin`
 
 ## Important note
 

@@ -28,6 +28,13 @@ const mime = {
   '.gif': 'image/gif',
   '.ico': 'image/x-icon'
 };
+const routeAliases = {
+  '/': 'portfolio.html',
+  '/index.html': 'portfolio.html',
+  '/portfolio': 'portfolio.html',
+  '/store': 'store.html',
+  '/admin': 'admin.html'
+};
 
 function normalizeEmail(value) {
   return String(value || '').trim().toLowerCase();
@@ -307,6 +314,7 @@ async function handleApi(req, res, reqPath) {
 const server = http.createServer(async (req, res) => {
   const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
   const normalizedPath = reqPath === '/favicon.ico' ? '/favicon.svg' : reqPath;
+  const resolvedPath = routeAliases[normalizedPath] || normalizedPath.replace(/^\//, '');
 
   try {
     if (await handleApi(req, res, reqPath)) return;
@@ -318,7 +326,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  let filePath = path.resolve(root, normalizedPath === '/' ? 'store.html' : normalizedPath.replace(/^\//, ''));
+  let filePath = path.resolve(root, resolvedPath);
   if (filePath !== root && !filePath.startsWith(safeRoot)) {
     send(res, 403, 'Forbidden');
     return;

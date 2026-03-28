@@ -16,7 +16,7 @@ $('account-summary-orders').addEventListener('click', function() {
   setTimeout(function() { focusAccountPanel('orders'); }, 30);
 });
 $('admin-btn').addEventListener('click', function() {
-  window.open('admin.html', '_blank');
+  window.open('/admin', '_blank');
 });
 $('hero-shop-btn').addEventListener('click', function() { showPage('shop'); });
 $('hero-new-btn').addEventListener('click', function() { currentFilter = 'new'; showPage('shop'); });
@@ -97,7 +97,7 @@ $('account-signout-btn').addEventListener('click', function() {
   showPage('home');
   showToast('Signed out');
 });
-$('account-admin-link').addEventListener('click', function() { window.open('admin.html', '_blank'); });
+$('account-admin-link').addEventListener('click', function() { window.open('/admin', '_blank'); });
 $('auth-tab-signin').addEventListener('click', function() { if (!authOwnerOnly) setAuthMode('signin'); });
 $('auth-tab-signup').addEventListener('click', function() { if (!authOwnerOnly) setAuthMode('signup'); });
 $('auth-close').addEventListener('click', closeAuthModal);
@@ -110,7 +110,7 @@ $('auth-signin-submit').addEventListener('click', function() {
   closeAuthModal();
   handleAuthStateChange();
   if (nextAction === 'account') showPage('account');
-  if (nextAction === 'admin') window.open('admin.html', '_blank');
+  if (nextAction === 'admin') window.open('/admin', '_blank');
   if (nextAction === 'checkout') completeCheckout();
 });
 $('auth-signup-submit').addEventListener('click', function() {

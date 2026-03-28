@@ -1,8 +1,8 @@
 const liveStats = {
   products: '--',
   categories: '--',
-  tests: '12',
-  apiRoutes: '3',
+  tests: '13',
+  apiRoutes: '5',
   storeModules: '7',
   adminModules: '4'
 };
@@ -124,7 +124,7 @@ const specGroups = [
     items: [
       { label: 'Server runtime', value: 'Node.js built on http, fs, and path with static asset serving plus JSON catalog routes' },
       { label: 'Database', value: 'SQLite via node:sqlite DatabaseSync' },
-      { label: 'Catalog endpoints', value: ['GET /api/catalog', 'PUT /api/catalog', 'POST /api/catalog/reset'] },
+      { label: 'Catalog endpoints', value: ['GET /api/catalog', 'PUT /api/catalog', 'POST /api/catalog/reset', 'GET /api/admin/session', 'POST /api/admin/session'] },
       { label: 'Body limit', value: '25 MB JSON payload guard for catalog writes and media-rich variant payloads' },
       { label: 'Schema', value: ['categories(id, name, sort_order)', 'products(id, name, cat, price, old_price, badge, rating, description, features_json, specs, care, variants_json, sort_order)'] }
     ]
@@ -132,8 +132,8 @@ const specGroups = [
   {
     title: 'Identity + State',
     items: [
-      { label: 'Auth model', value: 'Browser-session account layer with a reserved owner role for admin access' },
-      { label: 'Session persistence', value: 'sessionStorage for non-persistent admin sessions and localStorage for remembered sessions' },
+      { label: 'Auth model', value: 'Browser-session account layer for shoppers plus a server-issued owner admin session cookie for catalog writes' },
+      { label: 'Session persistence', value: 'Customer sessions remain browser-scoped; owner admin sessions use a signed cookie with optional persistence' },
       { label: 'User data keys', value: ['aether_users', 'aether_session', 'aether_orders'] },
       { label: 'Catalog sync signal', value: ['aether_catalog_updated_at'] },
       { label: 'Current boundary', value: 'Catalog is shared in SQLite; accounts, sessions, wishlists, and orders are still browser-scoped in the current prototype.' }

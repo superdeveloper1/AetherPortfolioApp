@@ -195,6 +195,16 @@ $('hero-dots').addEventListener('click', function(e) {
   e.stopPropagation();
   selectHeroDot(parseInt(dot.getAttribute('data-idx'), 10) || 0);
 });
+function syncBackToTopVisibility() {
+  var btn = $('store-back-to-top');
+  if (!btn) return;
+  btn.classList.toggle('visible', window.scrollY > 320);
+}
+$('store-back-to-top').addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+window.addEventListener('scroll', syncBackToTopVisibility, { passive: true });
+syncBackToTopVisibility();
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
     closeModal();

@@ -83,6 +83,39 @@ async function seedRegressionProduct(page) {
   });
 }
 
+async function seedSurfaceBgProduct(page) {
+  await page.evaluate((seed) => {
+    var product = window.products[0];
+    product.name = 'Surface Background Test Product';
+    product.variants = [
+      {
+        id: 'sample-v1',
+        color: 'Purple Clouds',
+        hex: seed.hexOne,
+        surfaceBg: '#e8d4ec,#c2d3f6|gradient-d',
+        mainImage: seed.mainOne,
+        angleImages: [],
+        images: [seed.mainOne]
+      },
+      {
+        id: 'sample-v2',
+        color: 'Galaxy',
+        hex: seed.hexTwo,
+        surfaceBg: '#1a2340,#4f4d7f|gradient-d',
+        mainImage: seed.mainTwo,
+        angleImages: [],
+        images: [seed.mainTwo]
+      }
+    ];
+    window.renderAll();
+  }, {
+    hexOne: '#978baa',
+    hexTwo: '#5e6b7a',
+    mainOne: makeDataSvg('MAIN-1', '#c8a8da'),
+    mainTwo: makeDataSvg('MAIN-2', '#24314b')
+  });
+}
+
 async function readModalState(page) {
   return page.evaluate(() => {
     var thumbs = Array.from(document.querySelectorAll('#modal-thumbs .modal-thumb'));
@@ -201,6 +234,86 @@ test('search results swatches update the visible storefront card', async ({ page
   state = await readCardState(page, '#shop-grid #pc-1');
   expect(state.activeSwatchIndex).toBe(1);
   expect(state.imgSrc).toContain('MAIN-2');
+});
+
+test('sampled swatches stay flat while modal surfaces stay clean', async ({ page }) => {
+  await page.goto(STORE_URL, { waitUntil: 'load' });
+  await waitForStoreReady(page);
+  await seedSurfaceBgProduct(page);
+
+  await expect(page.locator('#featured-grid #pc-1 .swatch').first()).toBeVisible();
+  var cardState = await page.locator('#featured-grid #pc-1').evaluate((card) => {
+    var swatch = card.querySelector('.swatch');
+    var style = swatch ? getComputedStyle(swatch) : null;
+    return {
+      backgroundImage: style ? style.backgroundImage : '',
+      backgroundColor: style ? style.backgroundColor : ''
+    };
+  });
+  expect(cardState.backgroundImage).toBe('none');
+  expect(cardState.backgroundColor).toBe('rgb(151, 139, 170)');
+
+  await page.click('#featured-grid #pc-1');
+  await expect(page.locator('#modal-overlay')).toHaveClass(/open/);
+
+  var modalState = await page.evaluate(() => {
+    var swatch = document.querySelector('#modal-color-btns .modal-color-btn');
+    var gallery = document.querySelector('#modal .modal-gallery');
+    var main = document.getElementById('modal-main-img');
+    var swatchStyle = swatch ? getComputedStyle(swatch) : null;
+    var galleryStyle = gallery ? getComputedStyle(gallery) : null;
+    var mainStyle = main ? getComputedStyle(main) : null;
+    return {
+      swatchBackgroundImage: swatchStyle ? swatchStyle.backgroundImage : '',
+      galleryBackgroundImage: galleryStyle ? galleryStyle.backgroundImage : '',
+      mainBackgroundImage: mainStyle ? mainStyle.backgroundImage : ''
+    };
+  });
+
+  expect(modalState.swatchBackgroundImage).toBe('none');
+  expect(modalState.galleryBackgroundImage).toContain('linear-gradient');
+  expect(modalState.mainBackgroundImage).toContain('linear-gradient');
+});
+
+test('mobile product modal stays fully inside the viewport', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true
+  });
+  const page = await context.newPage();
+
+  await page.goto(STORE_URL, { waitUntil: 'load' });
+  await waitForStoreReady(page);
+  await page.evaluate(() => {
+    openModal(window.products[0].id, 0);
+  });
+  await expect(page.locator('#modal-overlay')).toHaveClass(/open/);
+  await page.waitForTimeout(350);
+
+  const rect = await page.evaluate(() => {
+    const modal = document.getElementById('modal');
+    const box = modal.getBoundingClientRect();
+    return {
+      left: box.left,
+      top: box.top,
+      right: box.right,
+      bottom: box.bottom,
+      width: box.width,
+      height: box.height,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight
+    };
+  });
+
+  expect(rect.left).toBeGreaterThanOrEqual(-1);
+  expect(rect.top).toBeGreaterThanOrEqual(-1);
+  expect(rect.right).toBeLessThanOrEqual(rect.viewportWidth + 1);
+  expect(rect.bottom).toBeLessThanOrEqual(rect.viewportHeight + 1);
+  expect(Math.abs(rect.width - rect.viewportWidth)).toBeLessThanOrEqual(6);
+  expect(rect.height).toBeGreaterThan(rect.viewportHeight * 0.8);
+
+  await context.close();
 });
 
 test('product modal wishlist tracks the selected variant', async ({ page }) => {

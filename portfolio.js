@@ -1,7 +1,7 @@
 const liveStats = {
   products: '--',
   categories: '--',
-  tests: '13',
+  tests: '15',
   apiRoutes: '5',
   storeModules: '7',
   adminModules: '4'
@@ -374,6 +374,19 @@ function renderFooterDate() {
     `Spec snapshot ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
 }
 
+function bindBackToTop() {
+  const button = document.getElementById('portfolio-back-to-top');
+  const syncVisibility = () => {
+    button.classList.toggle('visible', window.scrollY > 320);
+  };
+
+  button.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', syncVisibility, { passive: true });
+  syncVisibility();
+}
+
 function initPortfolio() {
   renderCapabilityCards();
   renderArchitecture();
@@ -382,6 +395,7 @@ function initPortfolio() {
   renderStats();
   renderFooterDate();
   bindSpecDownload();
+  bindBackToTop();
   bindRevealObserver();
   hydrateLiveCatalogStats();
 }

@@ -103,9 +103,17 @@ function getVariantMainImg(v) {
   if (v.images && v.images[0]) return v.images[0];
   return '';
 }
+function getVariantSurfaceBg(v) {
+  if (!v) return '#444';
+  if (v.surfaceBg) return hexToBg(v.surfaceBg);
+  if (v.hex && String(v.hex).indexOf('img:') === 0) {
+    return 'linear-gradient(135deg,#f2eee8 0%,#ddd5ca 100%)';
+  }
+  return hexToBg(v.hex || '#444');
+}
 function getFirstHex(p) {
   var v = p.variants && p.variants[0];
-  return v && v.hex ? hexToBg(v.hex) : '#444';
+  return getVariantSurfaceBg(v);
 }
 
 function renderProductGrid(container, list) {
@@ -209,7 +217,7 @@ function renderProductGrid(container, list) {
             } else {
               var cb = document.createElement('div');
               cb.className = 'color-block';
-              cb.style.background = hexToBg((vv && vv.hex) || '#444');
+              cb.style.background = getVariantSurfaceBg(vv);
               innerEl.appendChild(cb);
             }
           };

@@ -121,7 +121,7 @@ function openModal(pid, vi) {
   }
 }
 
-function setModalMainDisplay(mainEl, src, hex, altText, isVideo, isModel) {
+function setModalMainDisplay(mainEl, src, hex, surfaceBg, altText, isVideo, isModel) {
   mainEl.innerHTML = '';
   if (isModel) {
     var wrap = document.createElement('div');
@@ -195,7 +195,7 @@ function setModalMainDisplay(mainEl, src, hex, altText, isVideo, isModel) {
   } else {
     var fill = document.createElement('div');
     fill.className = 'color-fill';
-    fill.style.cssText = 'width:100%;min-height:300px;background:' + hexToBg(hex || '#444');
+    fill.style.cssText = 'width:100%;min-height:300px;background:' + (surfaceBg || hexToBg(hex || '#444'));
     mainEl.appendChild(fill);
   }
 }
@@ -226,7 +226,7 @@ function decorateModalMainDisplay(mainEl, variant) {
 function applyModalVariantTheme(variant) {
   var gallery = $('modal').querySelector('.modal-gallery');
   var mainEl = $('modal-main-img');
-  var bg = hexToBg((variant && variant.hex) || '#444');
+  var bg = getVariantSurfaceBg(variant);
   if (gallery) {
     gallery.style.background = 'linear-gradient(rgba(10,10,10,.18), rgba(10,10,10,.18)), ' + bg;
     gallery.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.06)';
@@ -238,9 +238,9 @@ function applyModalVariantTheme(variant) {
 
 function renderModalGallery(p, vi) {
   var v      = (p.variants && p.variants[vi]) || { hex: '#444' };
-  var vHex   = hexToBg(v.hex || '#444');
   var mainEl   = $('modal-main-img');
   var thumbsEl = $('modal-thumbs');
+  var surfaceBg = getVariantSurfaceBg(v);
 
   // Gather all media for this variant
   var mainSrc    = v.mainImage || (v.images && v.images[0]) || '';
@@ -250,7 +250,7 @@ function renderModalGallery(p, vi) {
 
   // Show main image first
   applyModalVariantTheme(v);
-  setModalMainDisplay(mainEl, mainSrc, v.hex, p.name, false, false);
+  setModalMainDisplay(mainEl, mainSrc, v.hex, surfaceBg, p.name, false, false);
   decorateModalMainDisplay(mainEl, v);
 
   // Build thumbnail strip
@@ -419,7 +419,7 @@ function selectModalGalleryItem(idx) {
   var item = modalGalleryItems[idx];
   var thumbsEl = $('modal-thumbs');
   if (!p || !v || !item) return;
-  setModalMainDisplay($('modal-main-img'), item.src, v.hex, p.name, item.isVideo, item.isModel);
+  setModalMainDisplay($('modal-main-img'), item.src, v.hex, getVariantSurfaceBg(v), p.name, item.isVideo, item.isModel);
   decorateModalMainDisplay($('modal-main-img'), v);
   modalActiveThumbIdx = idx;
   if (thumbsEl) {
